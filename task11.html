@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</head>
+<body>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#mBasic"> Registration </button>
+    <div class="modal" id="mBasic">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="mBasicLabel">Modal title</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+        <form class="container bg-white p-4 rounded shadow-sm" style="max-width: 750px;">
+            <h3 class="mb-4 text-center">Registration / Contact Form</h3>
+
+            <div class="row g-3">
+            
+            <!-- Name (Half Width on Desktop) -->
+            <div class="col-md-6">
+                <div class="form-floating">
+                <input type="text" class="form-control" id="name" placeholder=" ">
+                <label for="name">Full Name</label>
+                </div>
+            </div>
+
+            <!-- Email (Half Width on Desktop) -->
+            <div class="col-md-6">
+                <div class="form-floating">
+                <input type="email" class="form-control" id="email" placeholder=" ">
+                <label for="email">Email Address</label>
+                </div>
+            </div>
+
+            <!-- Password (Half Width on Desktop) -->
+            <div class="col-md-6">
+                <div class="form-floating">
+                <input type="password" class="form-control" id="password" placeholder=" ">
+                <label for="password">Password</label>
+                </div>
+            </div>
+
+            <!-- Select Dropdown (Half Width on Desktop) -->
+            <div class="col-md-6">
+                <div class="form-floating">
+                <select class="form-select" id="course">
+                    <option value="" selected="" disabled="">Choose an option...</option>
+                    <option value="1">Option 1</option>
+                    <option value="2">Option 2</option>
+                </select>
+                <label for="course">Select Option</label>
+                </div>
+            </div>
+
+            <!-- Textarea (Full Width) -->
+            <div class="col-12">
+                <div class="form-floating">
+                <textarea class="form-control" id="message" placeholder=" " style="height: 120px"></textarea>
+                <label for="message">Message</label>
+                </div>
+            </div>
+
+            <!-- Centered Submit Button -->
+            <div class="col-12 text-center mt-4">
+                <button type="submit" class="btn btn-primary px-5 py-2">
+                Submit
+                </button>
+            </div>
+
+            </div>
+        </form>
+
+
+
+            <script>
+                (function() {
+                // The root element's background fills the whole page. As in CSS,
+                // the body's background is used when the root element has none.
+                function getPageBackgroundColor() {
+                    var docStyle = window.getComputedStyle(document.documentElement);
+                    var color = docStyle.backgroundColor;
+                    if ((color === 'rgba(0, 0, 0, 0)' || color === 'transparent') &&
+                        docStyle.backgroundImage === 'none' && document.body) {
+                    color = window.getComputedStyle(document.body).backgroundColor;
+                    }
+                    return color || '';
+                }
+
+                var lastReportedColor = '';
+                function reportBackgroundColor() {
+                    try {
+                    var color = getPageBackgroundColor();
+                    if (color === lastReportedColor) return;
+                    lastReportedColor = color;
+                    window.parent.postMessage({
+                        type: 'ATARI_CODE_EMBED_BACKGROUND_COLOR',
+                        backgroundColor: color
+                    }, '*');
+                    } catch (e) {}
+                }
+
+                // The page background usually changes through an attribute on html
+                // or body (for example a theme class), a style sheet in head, or the
+                // system color scheme.
+                if (typeof MutationObserver !== 'undefined') {
+                    var observer = new MutationObserver(reportBackgroundColor);
+                    observer.observe(document.documentElement, {attributes: true});
+                    if (document.body) {
+                    observer.observe(document.body, {attributes: true});
+                    }
+                    if (document.head) {
+                    observer.observe(document.head, {
+                        attributes: true,
+                        childList: true,
+                        subtree: true,
+                        characterData: true
+                    });
+                    }
+                }
+                var colorSchemeQuery =
+                    window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+                if (colorSchemeQuery && colorSchemeQuery.addEventListener) {
+                    colorSchemeQuery.addEventListener('change', reportBackgroundColor);
+                }
+                window.addEventListener('load', reportBackgroundColor);
+                window.addEventListener('transitionend', reportBackgroundColor);
+                window.addEventListener('animationend', reportBackgroundColor);
+                reportBackgroundColor();
+                })();
+            </script>
+                </div>
+            </div>
+</body>
+</html>
